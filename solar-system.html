@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D Solar System Simulation</title>
+  <style>
+    body { margin: 0; overflow: hidden; font-family: Arial, sans-serif; background: #000; }
+    #container { width: 100vw; height: 100vh; }
+    header {
+      position: absolute;
+      top: 0; left: 0; width: 100vw;
+      background: rgba(0,0,0,0.7);
+      color: #fff;
+      text-align: center;
+      padding: 12px 0 6px 0;
+      z-index: 100;
+      font-size: 1.5em;
+      letter-spacing: 2px;
+    }
+    footer {
+      position: absolute;
+      bottom: 0; left: 0; width: 100vw;
+      background: rgba(0,0,0,0.7);
+      color: #fff;
+      text-align: center;
+      padding: 8px 0 4px 0;
+      z-index: 100;
+      font-size: 1em;
+    }
+    #control-panel {
+      position: absolute;
+      top: 60px;
+      right: 20px;
+      background: rgba(20,20,20,0.85);
+      color: #fff;
+      padding: 18px 18px 12px 18px;
+      border-radius: 10px;
+      z-index: 101;
+      min-width: 220px;
+      box-shadow: 0 2px 12px #000a;
+      font-size: 1em;
+    }
+    #control-panel h2 {
+      margin: 0 0 10px 0;
+      font-size: 1.1em;
+      text-align: center;
+      letter-spacing: 1px;
+    }
+    .planet-control {
+      margin-bottom: 12px;
+    }
+    .planet-control label {
+      display: inline-block;
+      width: 80px;
+      font-size: 0.98em;
+      color: #ffd700;
+    }
+    .planet-control input[type=range] {
+      width: 90px;
+      vertical-align: middle;
+    }
+    .planet-control input[type=number] {
+      width: 48px;
+      margin-left: 4px;
+      background: #222;
+      color: #fff;
+      border: 1px solid #444;
+      border-radius: 3px;
+      padding: 2px 4px;
+    }
+    .light-theme header {
+      background: rgba(255,255,255,0.85);
+      color: #222;
+    }
+    .light-theme footer {
+      background: rgba(255,255,255,0.85);
+      color: #222;
+    }
+    .light-theme #control-panel {
+      background: rgba(255,255,255,0.95);
+      color: #222;
+      box-shadow: 0 2px 12px #8884;
+    }
+    .light-theme .planet-control label {
+      color: #e6b800;
+    }
+    .light-theme #pause-btn, .light-theme #theme-toggle-btn {
+      background: #fff;
+      color: #222;
+      border: 1px solid #bbb;
+    }
+  </style>
+</head>
+<body>
+  <header>3D Solar System Simulation</header>
+  <div id="container"></div>
+  <div style="position:absolute;top:60px;right:20px;z-index:102;display:flex;gap:10px;">
+    <button id="pause-btn" style="padding:7px 18px;font-size:1em;border-radius:6px;background:#222;color:#fff;border:1px solid #444;cursor:pointer;">Pause</button>
+    <button id="theme-toggle-btn" style="padding:7px 14px;font-size:1em;border-radius:6px;background:#222;color:#fff;border:1px solid #444;cursor:pointer;">🌙</button>
+  </div>
+  <section id="control-panel">
+    <h2>Orbital Speed Control</h2>
+    <!-- Sliders will be injected here by JS -->
+  </section>
+  <footer>
+    Use your mouse to orbit, zoom, and pan. Adjust planet speeds with the control panel. <br>
+    All animations are powered by Three.js and JavaScript.
+  </footer>
+  <!-- Three.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.153.0/build/three.min.js"></script>
+  <!-- OrbitControls CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.153.0/examples/js/controls/OrbitControls.min.js"></script>
+  <!-- Main JS -->
+  <script src="main.js"></script>
+</body>
+</html> 
